@@ -1,84 +1,46 @@
-
 # ESA Morphing Rovers
 
-This project explores five optimization algorithms for the **ESA SpOC 2 – Morphing Rovers** challenge.
+This project explores six optimization algorithms for the **ESA SpOC 2 – Morphing Rovers** challenge.
 
-The goal is to find a rover configuration that travels efficiently across different terrains and collects samples. The ESA simulator tests the same rover on **30 scenarios across 6 maps**. Each rover has **4 movement modes** controlled by a neural network.
+The goal is to find a rover configuration that travels efficiently across different terrains and collects samples. The ESA simulator evaluates rover performance across **30 scenarios on 6 maps**. Each rover has **4 movement modes** controlled by a neural network.
 
 ## Algorithms
 
-The project includes five methods:
+The project includes six optimization methods:
 
 1. **Hill Climbing** – makes small random changes to improve a rover.
 2. **Adaptive Hill Climbing** – adjusts the size of those changes during the search.
-3. **Genetic Algorithm** – uses a population, mutation and crossover.
-4. **Small-Step Morphology Search** – improves the rover's terrain-mode parameters.
+3. **Genetic Algorithm** – uses a population, mutation, and crossover.
+4. **Small-Step Morphology Search** – refines the rover's terrain-mode parameters.
 5. **Parallel Differential Evolution** – searches with a population and evaluates candidates in parallel.
+6. **CMA-ES (Covariance Matrix Adaptation Evolution Strategy)** – adapts its search distribution to optimize the rover's parameters, using repeated optimization runs to explore better configurations.
 
-The Python scripts are in `algorithms/`. 
+The optimization scripts are organized in `algorithms/` and the project root.
 
 ## Results
 
-All five saved rovers were evaluated with the ESA simulator on the full 30-scenario setup. **Lower fitness is better.**
+The results below show the fitness of saved rover configurations evaluated with the ESA simulator. **Lower fitness is better.**
 
-| Rank | Algorithm | Fitness |
-|---|---|---:|
-| 1 | **Parallel Differential Evolution** | **3.743782** |
-| 2 | Small-Step Morphology Search | 6.482726 |
-| 3 | Genetic Algorithm | 6.613619 |
-| 4 | Adaptive Hill Climbing | 7.374997 |
-| 5 | Hill Climbing | 7.417877 |
+| **Rank** | **Algorithm** | **Fitness** |
+| --- | --- | ---: |
+| 1 | **CMA-ES** | **2.224466** |
+| 2 | Parallel Differential Evolution | 3.743782 |
+| 3 | Small-Step Morphology Search | 6.482726 |
+| 4 | Genetic Algorithm | 6.613619 |
+| 5 | Adaptive Hill Climbing | 7.374997 |
+| 6 | Hill Climbing | 7.417877 |
 
-The best saved rover is `final_results/multistart_ga_v4_best_rover.npy`.
+The best saved rover is **`final_results/cmaes_deep_best_rover.npy`**, with a reported fitness of **2.224465609** from `udp.fitness()`.
 
-These numbers compare the **saved final rover configurations**, not the average performance of each algorithm over repeated runs.
-
-## Comparison Charts
-
-**Fitness comparison** (lower is better):
-
-![Fitness comparison](analysis/outputs/fitness_comparison.png)
-
-**Improvement compared with Hill Climbing:**
-
-![Fitness improvement](analysis/outputs/comparison_summary.png)
-
-**Time to evaluate each saved rover:**
-
-![Evaluation time](analysis/outputs/evaluation_time.png)
-
-*Evaluation time is for one complete ESA fitness evaluation, not the total time spent optimizing.*
-
-CSV data is available in `analysis/outputs/`.
-
-## Rover Visualizations
-
-These images show the **best saved rover** in the ESA simulator.
-
-**Rover modes**
-
-![Rover modes](results/rover_modes.png)
-
-**Rover trajectories**
-
-![Rover trajectories](results/rover_trajectories.png)
-
-**Rover mode changes**
-
-![Rover mode changes](results/rover_mode_changes.png)
-
-**Rover mode efficiency**
-
-![Rover mode efficiency](results/rover_mode_efficiency.png)
+These numbers compare **saved rover configurations**, not the average performance of each algorithm over repeated runs.
 
 ## Project Structure
 
 ```text
-algorithms/             Five optimization scripts and seeds/
+algorithms/             Optimization scripts and seeds/
 analysis/               Scripts for evaluation and comparison
-analysis/outputs/       CSV results and comparison charts
-final_results/          Five saved best rover configurations (.npy)
-results/                Rover visualization images
+analysis/outputs/       Evaluation data and CSV results
+final_results/          Saved rover configurations (.npy)
 data/                   ESA maps and coordinates (local only)
 morphing_udp.py         ESA simulation code
 test_rover.py           Basic simulator test
@@ -103,14 +65,13 @@ This folder is not included in GitHub. See `morphing_description.md` for the cha
 
 If the CPU-specific PyTorch packages cannot be installed directly, use the [official PyTorch installation instructions](https://pytorch.org/get-started/locally/).
 
-To test and recreate the comparison charts:
+To test the simulator and run the evaluation scripts:
 
 ```powershell
 python test_rover.py
 python -m analysis.evaluate_results
 python -m analysis.compare_algorithms
 python -m analysis.analyze_comparison
-python -m analysis.plot_results
 ```
 
 To verify the saved morphology refinement without starting a new optimization:
@@ -119,7 +80,7 @@ To verify the saved morphology refinement without starting a new optimization:
 python -m algorithms.small_step_morphology --verify
 ```
 
-Full optimization runs can take much longer. The saved `.npy` configurations in `final_results/` are kept separate from new trial files.
+Full optimization runs can take much longer. Saved `.npy` configurations in `final_results/` are kept separate from experimental trial files.
 
 ## Credits
 
