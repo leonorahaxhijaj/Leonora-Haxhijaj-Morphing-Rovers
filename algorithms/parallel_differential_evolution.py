@@ -1,4 +1,3 @@
-
 import os
 import hashlib
 import numpy as np
@@ -11,8 +10,8 @@ from morphing_udp import (
     MASK_CENTRES,
 )
 
-SOURCE = "algorithms/seeds/multistart_ga_best_rover.npy"
-OUTPUT = "results/parallel_de_trial.npy"
+SOURCE = "final_results/small_step_morphology_rover.npy"
+OUTPUT = "final_results/parallel_differential_evolution_rover.npy"
 
 POP_SIZE = 40
 GENERATIONS = 100

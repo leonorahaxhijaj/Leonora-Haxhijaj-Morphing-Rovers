@@ -35,7 +35,7 @@ for i in range(10):
         best_rover = candidate.copy()
         print("Better configuration found!")
 
-output = Path("results/hill_climbing_trial.npy")
+output = Path("results/hill_climbing_rover.npy")
 
 if output.exists():
     raise SystemExit("Trial result already exists. Nothing overwritten.")

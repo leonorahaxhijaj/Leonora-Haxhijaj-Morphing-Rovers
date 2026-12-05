@@ -1,16 +1,10 @@
-
 from pathlib import Path
-
-OUTPUT_PATH = Path("results/adaptive_hill_climbing_trial.npy")
-
-if OUTPUT_PATH.exists():
-    raise SystemExit("Trial result already exists. Nothing overwritten.")
-
 
 import numpy as np
 from morphing_udp import udp, NUM_MODE_PARAMETERS
 
-best_rover = np.load("final_results/hill_climbing_best_rover.npy", allow_pickle=False).copy()
+best_rover = np.load("final_results/hill_climbing_rover.npy", allow_pickle=False).copy()
+OUTPUT_PATH = Path("final_results/adaptive_hill_climbing_rover.npy")
 best_fitness = float(udp.fitness(best_rover)[0])
 
 print(f"Initial fitness: {best_fitness:.4f}")
