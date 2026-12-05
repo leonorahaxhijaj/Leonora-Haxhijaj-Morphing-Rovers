@@ -14,13 +14,13 @@ def morphology_search():
 
     rng = np.random.default_rng(2041)
 
-    source = "algorithms/seeds/weights_best_rover.npy"
-    output = "results/small_step_morphology_trial.npy"
+    source = "final_results/genetic_algorithm_rover.npy"
+    output = "final_results/small_step_morphology_rover.npy"
 
     if os.path.exists(output):
         raise SystemExit("Trial result already exists. Nothing overwritten.")
 
-    os.makedirs("results", exist_ok=True)
+    os.makedirs("final_results", exist_ok=True)
 
     best_rover = np.load(source).copy()
     best_fitness = float(udp.fitness(best_rover)[0])
@@ -116,10 +116,10 @@ def morphology_search():
                 if best_fitness < saved_fitness - 1e-6:
                     np.save(output, best_rover)
                     saved_fitness = best_fitness
-                    print(f"NEW SAVED FITNESS: {best_fitness:.6f}")
+                    print(f"New saved fitness: {best_fitness:.6f}")
 
     print("\n" + "=" * 45)
-    print("MORPHOLOGY SEARCH COMPLETED")
+    print("Morphology search completed")
     print("=" * 45)
 
     print(f"Initial Fitness: {initial_fitness:.6f}")
@@ -132,8 +132,8 @@ def morphology_search():
 def verify_final_refinement():
     from pathlib import Path
 
-    source = Path("algorithms/seeds/morphology_best_rover.npy")
-    result = Path("final_results/morphology_best_rover_v2.npy")
+    source = Path("results/genetic_algorithm_rover.npy")
+    result = Path("results/small_step_morphology_rover.npy")
 
     if not source.is_file() or not result.is_file():
         raise FileNotFoundError("Missing morphology input or final result.")

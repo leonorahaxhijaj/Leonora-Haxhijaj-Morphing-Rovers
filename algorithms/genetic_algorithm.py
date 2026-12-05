@@ -1,7 +1,7 @@
 
 from pathlib import Path
 
-OUTPUT_PATH = Path("results/genetic_algorithm_trial.npy")
+OUTPUT_PATH = Path("final_results/genetic_algorithm_rover.npy")
 
 if OUTPUT_PATH.exists():
     raise SystemExit("Trial result already exists. Nothing overwritten.")
@@ -17,7 +17,7 @@ GENERATIONS = 10
 MUTATION_COUNT = 50
 MUTATION_STRENGTH = 0.02
 
-initial_rover = np.load("algorithms/seeds/ga_best_rover_run3.npy", allow_pickle=False).copy()
+initial_rover = np.load("final_results/adaptive_hill_climbing_rover.npy", allow_pickle=False).copy()
 
 mutable_indices = np.arange(
     NUM_MODE_PARAMETERS,
@@ -143,7 +143,7 @@ if best_fitness < initial_fitness - 1e-8:
 else:
     print("No improvement. No new file saved.")
 
-print("\nGenetic Algorithm V2 completed!")
+print("\nGenetic Algorithm completed!")
 print(f"Initial Fitness: {initial_fitness:.4f}")
 print(f"Best Fitness: {best_fitness:.4f}")
 print(f"Best trial file: {OUTPUT_PATH} (if improved)")
