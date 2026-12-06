@@ -6,8 +6,8 @@ import cma
 import numpy as np
 import torch
 
-SOURCE = "final_results/cmaes_deep_best_rover.npy"
-OUTPUT_FILE = "final_results/terrain_replay_best_rover.npy"
+SOURCE = "final_results/cmaes_optimizer_rover.npy"
+OUTPUT_FILE = "final_results/terrain_replay_morphology_rover.npy"
 ROUNDS = 12
 CANDIDATE_RUNS = 4          
 SURROGATE_EVALS = 4000      
