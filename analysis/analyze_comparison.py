@@ -1,4 +1,4 @@
-
+from morphing_udp import udp
 import csv
 from pathlib import Path
 
@@ -26,16 +26,7 @@ def main():
     if len({item["Algorithm"] for item in rows}) != len(rows):
         raise SystemExit("Duplicate algorithm entries found")
 
-    baseline_values = [
-        float(item["Fitness"])
-        for item in rows
-        if item["Algorithm"] == "Hill Climbing"
-    ]
-
-    if len(baseline_values) != 1:
-        raise SystemExit("Hill Climbing entry is missing or duplicated")
-
-    baseline = baseline_values[0]
+    baseline = float(udp.fitness(udp.example())[0])
 
     rows.sort(key=lambda item: float(item["Fitness"]))
 
@@ -49,7 +40,7 @@ def main():
             "Rank": rank,
             "Algorithm": item["Algorithm"],
             "Fitness": f"{score:.12f}",
-            "Improvement vs Hill Climbing (%)": f"{change:.4f}",
+            "Improvement vs Original ESA Rover (%)": f"{change:.4f}",
         })
 
     OUTPUTS.mkdir(parents=True, exist_ok=True)
@@ -59,7 +50,7 @@ def main():
             "Rank",
             "Algorithm",
             "Fitness",
-            "Improvement vs Hill Climbing (%)",
+            "Improvement vs Original ESA Rover (%)",
         ])
         writer.writeheader()
         writer.writerows(output_rows)
@@ -67,7 +58,7 @@ def main():
     labels = [r["Algorithm"] for r in output_rows][::-1]
 
     values = [
-        float(r["Improvement vs Hill Climbing (%)"])
+        float(r["Improvement vs Original ESA Rover (%)"])
         for r in output_rows
     ][::-1]
 
@@ -76,7 +67,7 @@ def main():
     bars = ax.barh(labels, values)
 
     ax.set_title(
-        "ESA Morphing Rovers - Improvement over Hill Climbing"
+        "ESA Morphing Rovers - Improvement over Original ESA Rover"
     )
 
     ax.set_xlabel(
@@ -97,6 +88,7 @@ def main():
     fig.savefig(CHART_OUTPUT, dpi=300)
     plt.close(fig)
 
+    print(f"Original ESA Rover Fitness: {baseline:.12f}")
     print("Saved: comparison_summary.csv")
     print("Saved: comparison_summary.png")
 
@@ -108,12 +100,12 @@ def main():
             f"{row['Rank']}. "
             f"{row['Algorithm']:<30} "
             f"Fitness: {row['Fitness']}  "
-            f"Improvement: {row['Improvement vs Hill Climbing (%)']}%"
+            f"Improvement: {row['Improvement vs Original ESA Rover (%)']}%"
         )
 
     print(
-        "\nPercentages compare final saved solutions, "
-        "not repeated optimization runs."
+        "\nPercentages compare final saved solutions against "
+        "the original ESA example rover, not repeated optimization runs."
     )
 
 

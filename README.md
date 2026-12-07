@@ -21,23 +21,22 @@ Implementation files are located in [`algorithms/`](algorithms/).
 
 ## Final Results
 
-
-| Rank | Algorithm | Fitness ↓ | Improvement over Hill Climbing |
+| Rank | Algorithm | Fitness ↓ | Improvement over Original ESA Rover |
 | ---: | --- | ---: | ---: |
-| **1** | **Imitation Controller** | **1.715553522** | **76.87%** |
-| 2 | Terrain Replay Morphology | 2.105077267 | 71.62% |
-| 3 | CMA-ES Optimizer | 2.252997398 | 69.63% |
-| 4 | Parallel Differential Evolution | 3.761159420 | 49.30% |
-| 5 | Small-Step Morphology Search | 6.873684883 | 7.34% |
-| 6 | Genetic Algorithm | 6.981206894 | 5.89% |
-| 7 | Adaptive Hill Climbing | 7.374997139 | 0.58% |
-| 8 | Hill Climbing | 7.417876720 | 0.00% |
+| **1** | **Imitation Controller** | **1.715553522** | **78.5147%** |
+| 2 | Terrain Replay Morphology | 2.105077267 | 73.6363% |
+| 3 | CMA-ES Optimizer | 2.252997398 | 71.7838% |
+| 4 | Parallel Differential Evolution | 3.761159420 | 52.8958% |
+| 5 | Small-Step Morphology Search | 6.873684883 | 13.9150% |
+| 6 | Genetic Algorithm | 6.981206894 | 12.5684% |
+| 7 | Adaptive Hill Climbing | 7.374997139 | 7.6367% |
+| 8 | Hill Climbing | 7.417876720 | 7.0997% |
 
 **Best selected rover:** [`final_results/imitation_controller_rover.npy`](final_results/imitation_controller_rover.npy) — **fitness 1.715553522**.
 
-Improvement is calculated relative to the saved Hill Climbing result:
+Improvement is calculated relative to the original ESA example rover, whose fitness is **7.984767437**:
 
-`Improvement (%) = 100 × (Hill Climbing fitness − Algorithm fitness) / Hill Climbing fitness`
+`Improvement (%) = 100 × (Original ESA Rover fitness − Algorithm fitness) / Original ESA Rover fitness`
 
 These numbers compare **saved best configurations**, not average algorithm performance over repeated independent runs or a fixed optimization-time budget. Evaluation time is the time needed to assess one saved rover on the 30 scenarios; it is not the total time spent optimizing it.
 
@@ -51,11 +50,11 @@ Lower fitness indicates better performance. The **Imitation Controller** achieve
 
 ![Fitness comparison of all eight optimization algorithms](analysis/outputs/fitness_comparison.png)
 
-### Improvement over Hill Climbing
+### Improvement over Original ESA Rover
 
-The percentages compare each saved rover configuration with the Hill Climbing baseline. The Imitation Controller improved on that baseline by **76.87%**.
+The percentages compare each saved rover configuration with the original ESA example rover (fitness **7.984767437**). The Imitation Controller improved on that baseline by **78.51%**.
 
-![Percentage fitness improvement over Hill Climbing](analysis/outputs/comparison_summary.png)
+![Percentage fitness improvement over Original ESA Rover](analysis/outputs/comparison_summary.png)
 
 ### Evaluation Time
 
@@ -79,7 +78,7 @@ Leonora-Haxhijaj-Morphing-Rovers/
 ├── analysis/
 │   ├── evaluate_results.py     # Re-evaluate saved rovers
 │   ├── compare_algorithms.py   # Rank rovers by fitness
-│   ├── analyze_comparison.py   # Improvement relative to Hill Climbing
+│   ├── analyze_comparison.py   # Improvement relative to Original ESA Rover
 │   ├── plot_results.py         # Fitness and evaluation-time charts
 │   └── outputs/                # Generated CSV tables and charts
 ├── final_results/             # Saved rover chromosomes (.npy)
@@ -91,7 +90,6 @@ Leonora-Haxhijaj-Morphing-Rovers/
 ├── requirements.txt           # Python dependencies
 └── README.md
 ```
-
 
 ## Installation
 
@@ -128,7 +126,7 @@ The analysis pipeline creates or updates these files under `analysis/outputs/`:
 | --- | --- |
 | `evaluation_results.csv` | Fitness and full-evaluation time for each saved rover |
 | `comparison_results.csv` | Fitness ranking and percentage gap to the best result |
-| `comparison_summary.csv` | Improvement relative to Hill Climbing |
+| `comparison_summary.csv` | Improvement relative to Original ESA Rover |
 | `comparison_summary.png` | Improvement comparison chart |
 | `fitness_comparison.png` | Fitness comparison chart |
 | `evaluation_time.png` | Time to evaluate each saved rover on 30 scenarios |
@@ -162,12 +160,6 @@ These figures visualize simulated behavior; the numerical fitness values in the 
 ## Running Optimization Experiments
 
 Optimization scripts can require substantial CPU time and may create or update saved candidate files. Review each script's source and output paths before rerunning it.
-
-```powershell
-python -m algorithms.cmaes_optimizer
-python -m algorithms.terrain_replay_morphology
-python -m algorithms.imitation_controller
-```
 
 ## Acknowledgments
 
