@@ -14,8 +14,8 @@ def main():
     with INPUT.open(newline="", encoding="utf-8-sig") as file:
         data = list(csv.DictReader(file))
 
-    if len(data) != 5 or len({row["Algorithm"] for row in data}) != 5:
-        raise SystemExit("Expected exactly 5 distinct algorithms in evaluation_results.csv")
+    if len(data) != 8 or len({row["Algorithm"] for row in data}) != 8:
+        raise SystemExit("Expected exactly 8 distinct algorithms in evaluation_results.csv")
 
     ranked = sorted(data, key=lambda row: float(row["Fitness"]))
     best = float(ranked[0]["Fitness"])
@@ -23,15 +23,18 @@ def main():
     output_rows = []
     print("Final configuration ranking (lower Fitness is better)")
     print("=" * 70)
+
     for position, item in enumerate(ranked, start=1):
         score = float(item["Fitness"])
         gap = 100 * (score - best) / best
+
         output_rows.append({
             "Rank": position,
             "Algorithm": item["Algorithm"],
             "Fitness": f"{score:.12f}",
             "Gap to Best (%)": f"{gap:.4f}",
         })
+
         print(f"{position}. {item['Algorithm']}: {score:.9f} | gap: {gap:.2f}%")
 
     with OUTPUT.open("w", newline="", encoding="utf-8") as file:

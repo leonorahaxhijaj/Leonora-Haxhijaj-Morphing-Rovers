@@ -1,6 +1,9 @@
 Rank,Algorithm,Fitness,Gap to Best (%)
-1,Parallel Differential Evolution,3.743781805038,0.0000
-2,Small-Step Morphology Search,6.482725620270,73.1598
-3,Genetic Algorithm,6.613618850708,76.6561
-4,Adaptive Hill Climbing,7.374997138977,96.9932
-5,Hill Climbing,7.417876720428,98.1386
+1,Imitation Controller,1.715553522110,0.0000
+2,Terrain Replay Morphology,2.105077266693,22.7054
+3,CMA-ES Optimizer,2.252997398376,31.3277
+4,Parallel Differential Evolution,3.761159420013,119.2388
+5,Small-Step Morphology Search,6.873684883118,300.6686
+6,Genetic Algorithm,6.981206893921,306.9361
+7,Adaptive Hill Climbing,7.374997138977,329.8902
+8,Hill Climbing,7.417876720428,332.3897
