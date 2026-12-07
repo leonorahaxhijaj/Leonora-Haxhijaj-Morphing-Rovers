@@ -1,6 +1,9 @@
 Rank,Algorithm,Fitness,Improvement vs Hill Climbing (%)
-1,Parallel Differential Evolution,3.743781805038,49.5303
-2,Small-Step Morphology Search,6.482725620270,12.6067
-3,Genetic Algorithm,6.613618850708,10.8422
-4,Adaptive Hill Climbing,7.374997138977,0.5781
-5,Hill Climbing,7.417876720428,0.0000
+1,Imitation Controller,1.715553522110,76.8727
+2,Terrain Replay Morphology,2.105077266693,71.6216
+3,CMA-ES Optimizer,2.252997398376,69.6275
+4,Parallel Differential Evolution,3.761159420013,49.2960
+5,Small-Step Morphology Search,6.873684883118,7.3362
+6,Genetic Algorithm,6.981206893921,5.8867
+7,Adaptive Hill Climbing,7.374997138977,0.5781
+8,Hill Climbing,7.417876720428,0.0000

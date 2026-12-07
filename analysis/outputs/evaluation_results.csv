@@ -1,6 +1,9 @@
 Algorithm,Fitness,Evaluation Time (s)
-Hill Climbing,7.417876720428,21.079397
-Adaptive Hill Climbing,7.374997138977,23.441875
-Genetic Algorithm,6.613618850708,24.846160
-Small-Step Morphology Search,6.482725620270,23.436156
-Parallel Differential Evolution,3.743781805038,26.286303
+Hill Climbing,7.417876720428,21.056502
+Adaptive Hill Climbing,7.374997138977,20.982767
+Genetic Algorithm,6.981206893921,20.726313
+Small-Step Morphology Search,6.873684883118,20.334459
+Parallel Differential Evolution,3.761159420013,24.422731
+CMA-ES Optimizer,2.252997398376,19.428290
+Terrain Replay Morphology,2.105077266693,18.037990
+Imitation Controller,1.715553522110,14.639441
