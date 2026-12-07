@@ -21,7 +21,6 @@ Implementation files are located in [`algorithms/`](algorithms/).
 
 ## Final Results
 
-The table shows the **fitness of the selected, saved rover configuration** for each method:
 
 | Rank | Algorithm | Fitness ↓ | Improvement over Hill Climbing |
 | ---: | --- | ---: | ---: |
@@ -41,6 +40,28 @@ Improvement is calculated relative to the saved Hill Climbing result:
 `Improvement (%) = 100 × (Hill Climbing fitness − Algorithm fitness) / Hill Climbing fitness`
 
 These numbers compare **saved best configurations**, not average algorithm performance over repeated independent runs or a fixed optimization-time budget. Evaluation time is the time needed to assess one saved rover on the 30 scenarios; it is not the total time spent optimizing it.
+
+## Comparison Charts
+
+The following charts are generated from the final results of all eight saved rover configurations. They are displayed directly in this README using the images stored in `analysis/outputs/`.
+
+### Fitness Comparison
+
+Lower fitness indicates better performance. The **Imitation Controller** achieved the best verified fitness, **1.715553522**.
+
+![Fitness comparison of all eight optimization algorithms](analysis/outputs/fitness_comparison.png)
+
+### Improvement over Hill Climbing
+
+The percentages compare each saved rover configuration with the Hill Climbing baseline. The Imitation Controller improved on that baseline by **76.87%**.
+
+![Percentage fitness improvement over Hill Climbing](analysis/outputs/comparison_summary.png)
+
+### Evaluation Time
+
+Each bar shows the time for **one complete 30-scenario ESA fitness evaluation** of the saved rover, **not** the total runtime of its optimization algorithm.
+
+![ESA fitness evaluation times for the eight saved rover configurations](analysis/outputs/evaluation_time.png)
 
 ## Repository Structure
 
@@ -112,16 +133,31 @@ The analysis pipeline creates or updates these files under `analysis/outputs/`:
 | `fitness_comparison.png` | Fitness comparison chart |
 | `evaluation_time.png` | Time to evaluate each saved rover on 30 scenarios |
 
-## Rover Visualizations
+### Rover Mode Masks
 
-The [`rover_visualizations/`](rover_visualizations/) directory contains the visualizations generated using the selected Imitation Controller rover:
+The four morphology masks used to adapt the rover to different terrain conditions.
 
-- [`rover_modes.png`](rover_visualizations/rover_modes.png) — the four morphology masks.
-- [`rover_mode_changes.png`](rover_visualizations/rover_mode_changes.png) — active rover mode throughout each scenario.
-- [`rover_mode_efficiency.png`](rover_visualizations/rover_mode_efficiency.png) — efficiency of the active morphology mode over time.
-- [`rover_trajectories.png`](rover_visualizations/rover_trajectories.png) — rover paths across the 30 scenarios.
+![Four rover morphology mode masks](rover_visualizations/rover_modes.png)
 
-These figures visualize simulated behavior; the numerical performance results come from the ESA fitness evaluation.
+### Rover Mode Changes
+
+The active morphology mode (0–3) over simulation steps for each of the 30 scenarios.
+
+![Rover mode changes across 30 ESA scenarios](rover_visualizations/rover_mode_changes.png)
+
+### Rover Mode Efficiency
+
+The efficiency of the rover's active morphology mode throughout each scenario.
+
+![Rover mode efficiency across 30 ESA scenarios](rover_visualizations/rover_mode_efficiency.png)
+
+### Rover Trajectories
+
+The rover's trajectories on the six terrain maps, with five scenarios per map.
+
+![Rover trajectories across six ESA maps and 30 scenarios](rover_visualizations/rover_trajectories.png)
+
+These figures visualize simulated behavior; the numerical fitness values in the results table come from the ESA fitness evaluation.
 
 ## Running Optimization Experiments
 
