@@ -161,6 +161,12 @@ These figures visualize simulated behavior; the numerical fitness values in the 
 
 Optimization scripts can require substantial CPU time and may create or update saved candidate files. Review each script's source and output paths before rerunning it.
 
+## Project Documentation
+
+The complete project report is available in Albanian.
+
+📄 [View Project Documentation (PDF)](documentation/Morphing-Rovers.pdf)
+
 ## Acknowledgments
 
 The **Morphing Rovers challenge**, simulation environment, problem definition, and example rover originate from the **European Space Agency (ESA), Advanced Concepts Team**, as part of the **GECCO 2023 Space Optimisation Competition (SpOC 2)**.
